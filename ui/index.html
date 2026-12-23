@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'">
+<title>Converter</title>
+<link rel="icon" href="recast.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="empty">
+<svg hidden>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.5-4 3.5 3 3.5-3.5 4.5 4"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10.5v3M8 7.5v9M12 4.5v15M16 8.5v7M20 10.5v3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2.5h9v10h-17z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+</svg>
+
+<main id="welcome">
+  <button id="drop" type="button">
+    <span class="title">Drop files to convert</span>
+    <span class="hint">or click to choose them</span>
+  </button>
+  <ul class="routes">
+    <li><svg><use href="#i-image"/></svg><span><b>Images and PDF</b>JPG, PNG, WebP, HEIC to PDF and back</span></li>
+    <li><svg><use href="#i-video"/></svg><span><b>Video and GIF</b>MP4, MOV, MKV, WebM, AVI, GIF</span></li>
+    <li><svg><use href="#i-audio"/></svg><span><b>Sound</b>MP3, WAV, M4A, FLAC, OGG, Opus</span></li>
+  </ul>
+</main>
+
+<div id="work">
+  <header>
+    <h1 id="count"></h1>
+    <label id="all-wrap">Convert all to <select id="all"></select></label>
+    <span class="grow"></span>
+    <button id="clear" type="button" class="quiet">Clear list</button>
+    <button id="add" type="button" class="plain"><svg><use href="#i-plus"/></svg>Add files</button>
+  </header>
+  <ol id="list" aria-label="Files"></ol>
+  <aside id="settings" aria-label="Settings"></aside>
+</div>
+
+<footer>
+  <span class="save"><svg><use href="#i-folder"/></svg><span>Save to <b id="where"></b></span>
+    <button id="choose" type="button" class="quiet">Change</button>
+    <button id="same" type="button" class="quiet">Use original folder</button></span>
+  <span id="summary" role="status"></span>
+  <button id="stop" type="button" class="plain">Stop all</button>
+  <button id="go" type="button" class="primary"></button>
+</footer>
+<div id="veil" aria-hidden="true"><span>Drop to add</span></div>
+<script src="app.js"></script>
+</body>
+</html>

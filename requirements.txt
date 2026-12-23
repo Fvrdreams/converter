@@ -1,0 +1,4 @@
+pywebview==6.2.1
+pymupdf==2.3
+pillow==13.0.0
+pillow-heif==1.9.0

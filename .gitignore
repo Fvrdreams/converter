@@ -1,0 +1,5 @@
+dist/
+ffmpeg/
+.venv/
+__pycache__/
+*.lnk

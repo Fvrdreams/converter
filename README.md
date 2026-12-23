@@ -6,7 +6,8 @@ A clean Windows app that converts images, PDFs, video and audio. Everything happ
 
 ## Download
 
-1. Get **Converter-windows.zip** from the [latest release](https://github.com/Fvrdreams/converter/releases/latest).
+1. Get [**Converter-windows.zip**](https://github.com/Fvrdreams/converter/releases/latest/download/Converter-windows.zip). The "Source code" and
+   "Download ZIP" links on GitHub are only the code, without the app.
 2. Right-click it and choose **Extract All**.
 3. Open `Converter.exe` in the extracted folder. Keep it next to the `app` folder, and make a shortcut if you want it elsewhere.
 

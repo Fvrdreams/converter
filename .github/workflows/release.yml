@@ -16,10 +16,14 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
-      - run: ./get-ffmpeg.ps1
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: ./get-components.ps1
       - run: python -m pytest
       - run: ./build.ps1 -Python python
       - run: Compress-Archive dist/Converter Converter-windows.zip
+      - run: ./tests/smoke.ps1 Converter-windows.zip
       - run: gh release create ${{ github.ref_name }} Converter-windows.zip --title "Converter ${{ github.ref_name }}" --notes-file docs/release-notes.md
         env:
           GH_TOKEN: ${{ github.token }}

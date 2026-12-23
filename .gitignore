@@ -1,5 +1,6 @@
 dist/
 ffmpeg/
+webview2/
 .venv/
 __pycache__/
 *.lnk

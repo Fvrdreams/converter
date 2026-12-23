@@ -1,4 +1,5 @@
 """Recast: the window, and the bridge between the interface and the engine."""
+import ctypes
 import json
 import logging
 import logging.handlers
@@ -33,6 +34,7 @@ class Api:
         self._probes = ThreadPoolExecutor(4, thread_name_prefix="recast-probe")
         self._jobs = JobManager(self._job_update)
         self._outputs = set()
+        self._ready = threading.Event()
         threading.Thread(target=self._deliver, daemon=True).start()
 
     # -- to the page --
@@ -67,6 +69,7 @@ class Api:
 
     # -- from the page --
     def boot(self):
+        self._ready.set()
         try:
             saved = json.loads(SETTINGS.read_text("utf-8"))
         except (OSError, ValueError):
@@ -112,6 +115,13 @@ class Api:
             return True
         return False
 
+    def _watch_start(self):
+        """A window that never loads must say so instead of staying blank."""
+        if not self._ready.wait(40):
+            log.error("the page never started")
+            ctypes.windll.user32.MessageBoxW(None, "Converter's window didn't load. Restart the PC and try again.\n\n"
+                                             f"If it keeps happening, this file has the details:\n{DATA / 'recast.log'}", "Converter", 0x30)
+
     # -- window events --
     def _on_loaded(self):
         self._window.dom.document.events.drop += DOMEventHandler(self._on_drop, prevent_default=True, stop_propagation=True)
@@ -144,6 +154,7 @@ def main():
     window.events.closing += api._on_closing
     if os.environ.get("RECAST_DEBUG_PORT"):
         webview.settings["REMOTE_DEBUGGING_PORT"] = int(os.environ["RECAST_DEBUG_PORT"])
+    threading.Thread(target=api._watch_start, daemon=True).start()
     webview.start(icon=str(HERE / "ui" / "recast.ico"))
     api._jobs.shutdown()
     os._exit(0)  # a thumbnail still being read must not keep the process alive

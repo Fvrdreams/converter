@@ -8,10 +8,11 @@ A clean Windows app that converts images, PDFs, video and audio. Everything happ
 
 1. Get **Converter-windows.zip** from the [latest release](https://github.com/Fvrdreams/converter/releases/latest).
 2. Right-click it and choose **Extract All**.
-3. Open `Converter.exe` in the extracted folder.
+3. Open `Converter.exe` in the extracted folder. Keep it next to the `app` folder, and make a shortcut if you want it elsewhere.
 
 It runs on 64-bit Windows 10 and 11. Windows may show "Windows protected your PC", because the app isn't signed with a paid
-certificate. Choose **More info**, then **Run anyway**.
+certificate. Choose **More info**, then **Run anyway**. If the PC lacks Microsoft's WebView2 component, Converter offers to
+install it.
 
 ## What it converts
 
@@ -38,7 +39,7 @@ You need Python 3.11 on Windows. In PowerShell:
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -r requirements-dev.txt
-powershell -ExecutionPolicy Bypass -File get-ffmpeg.ps1
+powershell -ExecutionPolicy Bypass -File get-components.ps1
 .venv\Scripts\python app.py
 ```
 

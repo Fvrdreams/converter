@@ -12,4 +12,5 @@
 | PyInstaller bootloader | GPL v2 with an exception for bundled apps | https://github.com/pyinstaller/pyinstaller |
 
 FFmpeg runs as a separate, unmodified program. Its license is in `_internal\ffmpeg`.
+`MicrosoftEdgeWebview2Setup.exe` is Microsoft's own WebView2 installer, unmodified, used only on PCs without WebView2.
 Converter's own source is at https://github.com/Fvrdreams/converter.

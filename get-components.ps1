@@ -1,4 +1,5 @@
-# Puts a pinned, checksum-verified FFmpeg in .\ffmpeg, which build.ps1 then includes in the app.
+# Gets what the public download includes: a pinned, checksum-verified FFmpeg in .\ffmpeg, and Microsoft's
+# WebView2 installer in .\webview2. build.ps1 adds them to the app when they are there.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $name = 'ffmpeg-9.1-essentials_build'
@@ -12,4 +13,10 @@ try {
     Expand-Archive "$temp\ffmpeg.zip" $temp
     New-Item -ItemType Directory -Force "$PSScriptRoot\ffmpeg" | Out-Null
     foreach ($file in 'bin\ffmpeg.exe', 'bin\ffprobe.exe', 'LICENSE', 'README.txt') { Copy-Item "$temp\$name\$file" "$PSScriptRoot\ffmpeg" }
+
+    Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile "$temp\setup.exe" -UseBasicParsing
+    $signed = Get-AuthenticodeSignature "$temp\setup.exe"
+    if ($signed.Status -ne 'Valid' -or $signed.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw 'The WebView2 installer is not signed by Microsoft.' }
+    New-Item -ItemType Directory -Force "$PSScriptRoot\webview2" | Out-Null
+    Copy-Item "$temp\setup.exe" "$PSScriptRoot\webview2\MicrosoftEdgeWebview2Setup.exe"
 } finally { Remove-Item -Recurse -Force $temp }
